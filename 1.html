@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PawPal – Smart Pet Care</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="logo">🐾 PawPal</div>
+    <nav class="nav">
+      <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+      <button class="nav-btn" data-section="feeding">Feeding</button>
+      <button class="nav-btn" data-section="health">Health</button>
+      <button class="nav-btn" data-section="activity">Activity</button>
+      <button class="nav-btn" data-section="reminders">Reminders</button>
+    </nav>
+    <button class="add-pet-btn" id="openPetModal">+ Add Pet</button>
+  </header>
+
+  <!-- ===== MAIN ===== -->
+  <main class="main">
+
+    <!-- DASHBOARD SECTION -->
+    <section class="section active" id="dashboard">
+      <div class="section-hero">
+        <h1>Welcome back, Pet Owner! 🌟</h1>
+        <p>Here's a quick look at your furry family today.</p>
+      </div>
+
+      <div class="pets-grid" id="petsGrid">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">🐾</div>
+          <p>No pets yet! Click <strong>+ Add Pet</strong> to get started.</p>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon">🍖</div>
+          <div class="stat-info">
+            <span class="stat-num" id="statFeedings">0</span>
+            <span class="stat-label">Feedings Today</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">💊</div>
+          <div class="stat-info">
+            <span class="stat-num" id="statMeds">0</span>
+            <span class="stat-label">Health Records</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🏃</div>
+          <div class="stat-info">
+            <span class="stat-num" id="statActivities">0</span>
+            <span class="stat-label">Activities Logged</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🔔</div>
+          <div class="stat-info">
+            <span class="stat-num" id="statReminders">0</span>
+            <span class="stat-label">Reminders Set</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEEDING SECTION -->
+    <section class="section" id="feeding">
+      <h2 class="section-title">🍖 Feeding Tracker</h2>
+      <div class="card">
+        <h3>Log a Meal</h3>
+        <div class="form-row">
+          <select id="feedPetSelect" class="input-field">
+            <option value="">Select Pet</option>
+          </select>
+          <input type="text" id="feedFood" class="input-field" placeholder="Food / Treat name" />
+          <input type="number" id="feedAmount" class="input-field" placeholder="Amount (grams)" />
+          <input type="time" id="feedTime" class="input-field" />
+          <button class="primary-btn" id="logFeedingBtn">Log Meal</button>
+        </div>
+      </div>
+      <div class="log-list" id="feedingLog">
+        <p class="log-empty">No meals logged yet.</p>
+      </div>
+    </section>
+
+    <!-- HEALTH SECTION -->
+    <section class="section" id="health">
+      <h2 class="section-title">💊 Health Records</h2>
+      <div class="card">
+        <h3>Add Health Record</h3>
+        <div class="form-row">
+          <select id="healthPetSelect" class="input-field">
+            <option value="">Select Pet</option>
+          </select>
+          <select id="healthType" class="input-field">
+            <option value="Vaccination">Vaccination</option>
+            <option value="Medication">Medication</option>
+            <option value="Vet Visit">Vet Visit</option>
+            <option value="Grooming">Grooming</option>
+            <option value="Deworming">Deworming</option>
+            <option value="Weight Check">Weight Check</option>
+          </select>
+          <input type="text" id="healthNote" class="input-field" placeholder="Notes / Details" />
+          <input type="date" id="healthDate" class="input-field" />
+          <button class="primary-btn" id="logHealthBtn">Save Record</button>
+        </div>
+      </div>
+      <div class="log-list" id="healthLog">
+        <p class="log-empty">No health records yet.</p>
+      </div>
+    </section>
+
+    <!-- ACTIVITY SECTION -->
+    <section class="section" id="activity">
+      <h2 class="section-title">🏃 Activity Log</h2>
+      <div class="card">
+        <h3>Log Activity</h3>
+        <div class="form-row">
+          <select id="actPetSelect" class="input-field">
+            <option value="">Select Pet</option>
+          </select>
+          <select id="actType" class="input-field">
+            <option value="Walk">Walk 🦮</option>
+            <option value="Run">Run 🏃</option>
+            <option value="Play">Playtime 🎾</option>
+            <option value="Swim">Swim 🏊</option>
+            <option value="Training">Training 🎓</option>
+            <option value="Rest">Rest 😴</option>
+          </select>
+          <input type="number" id="actDuration" class="input-field" placeholder="Duration (mins)" />
+          <input type="date" id="actDate" class="input-field" />
+          <button class="primary-btn" id="logActivityBtn">Log Activity</button>
+        </div>
+      </div>
+      <div class="log-list" id="activityLog">
+        <p class="log-empty">No activities logged yet.</p>
+      </div>
+    </section>
+
+    <!-- REMINDERS SECTION -->
+    <section class="section" id="reminders">
+      <h2 class="section-title">🔔 Reminders</h2>
+      <div class="card">
+        <h3>Set a Reminder</h3>
+        <div class="form-row">
+          <select id="remPetSelect" class="input-field">
+            <option value="">Select Pet</option>
+          </select>
+          <input type="text" id="remTitle" class="input-field" placeholder="Reminder title (e.g. Vet Checkup)" />
+          <input type="datetime-local" id="remDateTime" class="input-field" />
+          <select id="remPriority" class="input-field">
+            <option value="Normal">Normal</option>
+            <option value="High">🔴 High Priority</option>
+            <option value="Low">🟢 Low Priority</option>
+          </select>
+          <button class="primary-btn" id="addReminderBtn">Set Reminder</button>
+        </div>
+      </div>
+      <div class="log-list" id="remindersList">
+        <p class="log-empty">No reminders set yet.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== ADD PET MODAL ===== -->
+  <div class="modal-overlay" id="petModal">
+    <div class="modal">
+      <button class="modal-close" id="closePetModal">✕</button>
+      <h2>🐾 Add a New Pet</h2>
+      <div class="modal-form">
+        <label>Pet Name</label>
+        <input type="text" id="petName" class="input-field" placeholder="e.g. Buddy" />
+
+        <label>Species</label>
+        <select id="petSpecies" class="input-field">
+          <option>Dog 🐶</option>
+          <option>Cat 🐱</option>
+          <option>Bird 🐦</option>
+          <option>Rabbit 🐰</option>
+          <option>Fish 🐟</option>
+          <option>Hamster 🐹</option>
+          <option>Turtle 🐢</option>
+          <option>Other 🐾</option>
+        </select>
+
+        <label>Breed</label>
+        <input type="text" id="petBreed" class="input-field" placeholder="e.g. Golden Retriever" />
+
+        <label>Age</label>
+        <input type="text" id="petAge" class="input-field" placeholder="e.g. 2 years" />
+
+        <label>Weight (kg)</label>
+        <input type="number" id="petWeight" class="input-field" placeholder="e.g. 12" />
+
+        <label>Choose Avatar</label>
+        <div class="avatar-picker" id="avatarPicker">
+          <span class="avatar-opt selected" data-emoji="🐶">🐶</span>
+          <span class="avatar-opt" data-emoji="🐱">🐱</span>
+          <span class="avatar-opt" data-emoji="🐦">🐦</span>
+          <span class="avatar-opt" data-emoji="🐰">🐰</span>
+          <span class="avatar-opt" data-emoji="🐟">🐟</span>
+          <span class="avatar-opt" data-emoji="🐹">🐹</span>
+          <span class="avatar-opt" data-emoji="🐢">🐢</span>
+          <span class="avatar-opt" data-emoji="🦜">🦜</span>
+          <span class="avatar-opt" data-emoji="🐠">🐠</span>
+          <span class="avatar-opt" data-emoji="🐈">🐈</span>
+        </div>
+
+        <button class="primary-btn full-width" id="savePetBtn">Save Pet 🐾</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST ===== -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
